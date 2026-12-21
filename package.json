@@ -1,0 +1,51 @@
+{
+  "name": "@mirage/protect",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "mirage": "./src/cli.ts"
+  },
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./runtime": {
+      "bun": "./src/runtime/carrier-loader.ts",
+      "import": "./dist/runtime.js",
+      "default": "./dist/runtime.js"
+    },
+    "./vite": {
+      "bun": "./src/plugins/vite.ts",
+      "import": "./dist/vite.js",
+      "default": "./dist/vite.js"
+    },
+    "./bun": {
+      "bun": "./src/plugins/bun.ts",
+      "import": "./dist/bun.js",
+      "default": "./dist/bun.js"
+    }
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "mirage": "bun run src/cli.ts",
+    "bench:tier1": "bun run benchmarks/tier1-bench.ts",
+    "bench:tier2": "bun run benchmarks/tier2-bench.ts",
+    "bench:tier3": "bun run benchmarks/tier3-bench.ts"
+  },
+  "dependencies": {
+    "@babel/generator": "^7.26.0",
+    "@babel/parser": "^7.26.0",
+    "@babel/traverse": "^7.26.0",
+    "@babel/types": "^7.26.0"
+  },
+  "devDependencies": {
+    "@types/babel__generator": "^7.6.8",
+    "@types/babel__traverse": "^7.20.6",
+    "@types/bun": "latest",
+    "typescript": "^5.7.0"
+  }
+}
